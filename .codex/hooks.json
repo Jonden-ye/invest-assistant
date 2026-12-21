@@ -1,0 +1,29 @@
+{
+  "description": "仅本地投资试点。提交时检索同一标的，回答完成时检查回执，不读取聊天存档。",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh ./run.sh .codex/invest_hook.py",
+            "commandWindows": "python -B -X utf8 .codex/invest_hook.py",
+            "timeout": 12
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh ./run.sh .codex/invest_hook.py",
+            "commandWindows": "python -B -X utf8 .codex/invest_hook.py",
+            "timeout": 12
+          }
+        ]
+      }
+    ]
+  }
+}
